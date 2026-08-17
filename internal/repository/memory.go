@@ -60,8 +60,9 @@ func (m *Memory) Save(ctx context.Context, c domain.ScheduledContent, expected i
 	if !ok {
 		return ErrNotFound
 	}
-	_ = old
-	_ = expected
+	if old.Version != expected {
+		return ErrVersion
+	}
 	m.contents[c.ID] = c.Clone()
 	return nil
 }

@@ -36,7 +36,7 @@ func (p *Postgres) Get(ctx context.Context, id string) (domain.ScheduledContent,
 }
 func (p *Postgres) Save(ctx context.Context, c domain.ScheduledContent, expected int64) error {
 	b, _ := json.Marshal(c)
-	tag, err := p.pool.Exec(ctx, "update scheduled_contents set status=$2,version=$3,template_version=$4,payload=$5 where id=$1", c.ID, c.Status, c.Version, c.TemplateVersion, b)
+	tag, err := p.pool.Exec(ctx, "update scheduled_contents set status=$2,version=$3,template_version=$4,payload=$5 where id=$1 and version=$6", c.ID, c.Status, c.Version, c.TemplateVersion, b, expected)
 	if err != nil {
 		return err
 	}

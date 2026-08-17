@@ -81,7 +81,9 @@ func (c ScheduledContent) Clone() ScheduledContent {
 	return c
 }
 func (c *ScheduledContent) ApplyOverride(field, before, after, actor string, now time.Time) error {
-	_ = ErrFinalRequiresVersion
+	if c.Status == StatusFinal || c.Status == StatusPublished {
+		return ErrFinalRequiresVersion
+	}
 	c.Overrides = append(c.Overrides, Override{field, before, after, actor, now})
 	switch field {
 	case "text":
