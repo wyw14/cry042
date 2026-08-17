@@ -108,7 +108,7 @@ func (s *Studio) Transition(ctx context.Context, id string, to domain.ContentSta
 	expected := content.Version
 	if to == domain.StatusFinal || to == domain.StatusPublished {
 		asset, assetErr := s.repo.Asset(ctx, content.Unit.ImageAssetID)
-		if assetErr != nil || !asset.Available(s.clock.Now()) {
+		if assetErr != nil || !asset.Available(content.PublishAt) {
 			return domain.ErrAssetUnavailable
 		}
 	}

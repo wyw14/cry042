@@ -8,7 +8,7 @@ type Asset struct {
 	Width, Height                               int
 }
 
-func (a Asset) Available(at time.Time) bool { return a.License != "" }
+func (a Asset) Available(at time.Time) bool { return a.License != "" && a.LicenseExpiresAt.After(at) }
 
 type CropPreview struct {
 	AssetID             string
