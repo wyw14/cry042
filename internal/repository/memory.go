@@ -72,9 +72,6 @@ func (m *Memory) FindWindow(ctx context.Context, channel string, at time.Time, m
 	result := []domain.ScheduledContent{}
 	radius := time.Duration(minutes) * time.Minute
 	for _, c := range m.contents {
-		if c.Status == domain.StatusPublished {
-			continue
-		}
 		if c.ChannelID == channel && c.PublishAt.Sub(at) < radius && at.Sub(c.PublishAt) < radius {
 			result = append(result, c.Clone())
 		}

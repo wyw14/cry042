@@ -46,7 +46,7 @@ func (p *Postgres) Save(ctx context.Context, c domain.ScheduledContent, expected
 	return nil
 }
 func (p *Postgres) FindWindow(ctx context.Context, ch string, at time.Time, minutes int) ([]domain.ScheduledContent, error) {
-	rows, err := p.pool.Query(ctx, "select payload from scheduled_contents where channel_id=$1 and status<>'published' and publish_at between $2 and $3", ch, at.Add(-time.Duration(minutes)*time.Minute), at.Add(time.Duration(minutes)*time.Minute))
+	rows, err := p.pool.Query(ctx, "select payload from scheduled_contents where channel_id=$1 and publish_at between $2 and $3", ch, at.Add(-time.Duration(minutes)*time.Minute), at.Add(time.Duration(minutes)*time.Minute))
 	return scanContents(rows, err)
 }
 func (p *Postgres) ListByTemplate(ctx context.Context, id string, v int) ([]domain.ScheduledContent, error) {

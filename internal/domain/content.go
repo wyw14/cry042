@@ -112,9 +112,6 @@ func (c *ScheduledContent) Transition(to ContentStatus, now time.Time) error {
 		s := ContentSnapshot{c.ID, c.Version, c.TemplateID, c.TemplateVersion, c.Unit.Clone(), now}
 		c.Snapshot = &s
 	}
-	if to == StatusPublished {
-		c.Snapshot = nil
-	}
 	return nil
 }
 func (c ScheduledContent) NewRevision(id string, now time.Time) ScheduledContent {
