@@ -1,0 +1,1 @@
+export type ContentStatus='draft'|'proofreading'|'review'|'returned'|'final'|'withdrawn'|'published';export interface CalendarItem{id:string;title:string;channel_id:string;publish_at:string;status:ContentStatus;template_version:number;image_asset_id:string}

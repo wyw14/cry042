@@ -1,0 +1,1 @@
+<template><div class="layout"><aside><b>内容生产台</b><nav><RouterLink to="/">排期</RouterLink><RouterLink to="/templates">模板</RouterLink><RouterLink to="/review">审核</RouterLink><RouterLink to="/assets">素材</RouterLink><RouterLink to="/exports">导出</RouterLink></nav></aside><main><RouterView/></main></div></template>

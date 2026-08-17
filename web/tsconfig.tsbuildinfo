@@ -1,0 +1,1 @@
+{"root":["./src/main.ts","./src/router/index.ts","./src/services/api.ts","./src/stores/calendar.test.ts","./src/stores/calendar.ts","./src/types/content.ts","./src/app.vue","./src/components/riskpill.vue","./src/pages/assets.vue","./src/pages/calendar.vue","./src/pages/editor.vue","./src/pages/exports.vue","./src/pages/review.vue","./src/pages/templates.vue"],"version":"5.7.3"}

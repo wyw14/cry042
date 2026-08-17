@@ -1,0 +1,1 @@
+export async function api<T>(path:string,init:RequestInit={}):Promise<T>{const r=await fetch('/api/v1'+path,{...init,headers:{'Content-Type':'application/json','X-Actor-ID':'demo-editor','X-Actor-Role':'editor',...init.headers}});const body=await r.json();if(!r.ok)throw new Error(body.message);return body as T}

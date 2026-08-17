@@ -1,0 +1,2 @@
+INSERT INTO content_templates(id,version,published,payload) VALUES('brand',1,true,'{"ID":"brand","Version":1,"Name":"品牌日更","EditableFields":{"text":true,"image":true},"LockedValues":{"footer":"品牌声明"},"Scenes":["daily"],"Published":true}') ON CONFLICT DO NOTHING;
+INSERT INTO assets(id,license_expires_at,payload) VALUES('asset-demo','2027-12-31T00:00:00Z','{"ID":"asset-demo","Name":"演示素材","MediaType":"image/png","License":"internal","LicenseExpiresAt":"2027-12-31T00:00:00Z","Width":1920,"Height":1080}') ON CONFLICT DO NOTHING;

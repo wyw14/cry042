@@ -1,0 +1,29 @@
+openapi: 3.0.3
+info: {title: 内容排期与模板化生产 API, version: 1.0.0}
+servers: [{url: /api/v1}]
+paths:
+  /drafts/generate:
+    post:
+      summary: 按日期幂等批量生成草稿
+      parameters: [{in: header, name: Idempotency-Key, required: true, schema: {type: string}}]
+      responses: {'200': {description: 草稿列表}, '422': {$ref: '#/components/responses/Validation'}}
+  /contents/{id}/overrides:
+    post:
+      summary: 对可编辑字段做独立覆盖并记录差异
+      parameters: [{$ref: '#/components/parameters/ID'}]
+      responses: {'200': {description: 覆盖完成}, '409': {$ref: '#/components/responses/Conflict'}}
+  /contents/{id}/transition:
+    post:
+      summary: 校对、审核、退回、定稿、撤回和发布
+      parameters: [{$ref: '#/components/parameters/ID'}]
+      responses: {'200': {description: 流转完成}, '409': {$ref: '#/components/responses/Conflict'}}
+  /exports:
+    post:
+      summary: 校验并生成本地内容包
+      responses: {'200': {description: 导出任务}}
+components:
+  parameters:
+    ID: {in: path, name: id, required: true, schema: {type: string}}
+  responses:
+    Validation: {description: code/message/field_errors/request_id}
+    Conflict: {description: 状态、素材授权或排期窗口冲突}
