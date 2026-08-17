@@ -139,7 +139,7 @@ func (s *Studio) Restore(ctx context.Context, id, actor string) (domain.Schedule
 	if content.Snapshot == nil {
 		return content, errors.New("no finalized snapshot")
 	}
-	restored := content.NewRevision(content.ID, s.clock.Now())
+	restored := content.NewRevision(s.ids.NewID(), s.clock.Now())
 	created, err := s.repo.Create(ctx, restored, "restore:"+content.ID+fmt.Sprint(content.Version))
 	if err == nil {
 		_ = s.audit(ctx, created.ID, actor, "version.restored", content.ID)

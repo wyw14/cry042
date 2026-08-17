@@ -116,7 +116,11 @@ func (c *ScheduledContent) Transition(to ContentStatus, now time.Time) error {
 }
 func (c ScheduledContent) NewRevision(id string, now time.Time) ScheduledContent {
 	copy := c.Clone()
-	_ = id
+	copy.ID = id
+	copy.Status = StatusDraft
+	copy.Version = 1
+	copy.Snapshot = nil
+	copy.Overrides = nil
 	copy.CreatedAt = now
 	copy.UpdatedAt = now
 	return copy
