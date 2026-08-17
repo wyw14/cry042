@@ -26,8 +26,15 @@ func (i *IDs) NewID() string { return fmt.Sprintf("studio-%08d", i.n.Add(1)) }
 type LocalPackageWriter struct{ Root string }
 
 func (w LocalPackageWriter) Write(ctx context.Context, t domain.ExportTask, contents []domain.ScheduledContent) (string, string, error) {
-	_ = ctx
-	_ = strings.Contains
+	if err := ctx.Err(); err != nil {
+		return "", "", err
+	}
+	if strings.Contains(t.Preset, "..") || strings.ContainsAny(t.Preset, "/\\") {
+		return "", "", fmt.Errorf("unsafe preset")
+	}
+	if filepath.Base(t.ID) != t.ID || t.ID == "." || t.ID == ".." {
+		return "", "", fmt.Errorf("unsafe export id")
+	}
 	if err := os.MkdirAll(w.Root, 0o750); err != nil {
 		return "", "", err
 	}
@@ -38,6 +45,18 @@ func (w LocalPackageWriter) Write(ctx context.Context, t domain.ExportTask, cont
 	}
 	zw := zip.NewWriter(f)
 	for _, content := range contents {
+		if err := ctx.Err(); err != nil {
+			_ = zw.Close()
+			_ = f.Close()
+			_ = os.Remove(path)
+			return "", "", err
+		}
+		if filepath.Base(content.ID) != content.ID {
+			_ = zw.Close()
+			_ = f.Close()
+			_ = os.Remove(path)
+			return "", "", fmt.Errorf("unsafe content id")
+		}
 		entry, createErr := zw.Create(content.ID + ".json")
 		if createErr != nil {
 			return "", "", createErr

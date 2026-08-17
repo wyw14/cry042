@@ -1,7 +1,6 @@
 package httptransport
 
 import (
-	"context"
 	"errors"
 	"github.com/gin-gonic/gin"
 	"github.com/go-playground/validator/v10"
@@ -85,7 +84,7 @@ func (h *Handler) export(c *gin.Context) {
 		fail(c, 400, "INVALID_JSON", err)
 		return
 	}
-	out, err := h.s.Export(context.Background(), in.IDs, in.Preset, actor(c))
+	out, err := h.s.Export(c, in.IDs, in.Preset, actor(c))
 	respond(c, out, err)
 }
 func respond(c *gin.Context, v any, err error) {

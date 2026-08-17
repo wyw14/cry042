@@ -129,8 +129,6 @@ func (m *Memory) AppendAudit(ctx context.Context, e domain.AuditEvent) error {
 func (m *Memory) SaveExport(ctx context.Context, e domain.ExportTask) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	e.ValidationErrors = nil
-	e.Checksum = ""
 	m.exports[e.ID] = e
 	return ctx.Err()
 }
