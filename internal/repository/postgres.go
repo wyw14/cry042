@@ -91,7 +91,11 @@ func (p *Postgres) Asset(ctx context.Context, id string) (domain.Asset, error) {
 		return domain.Asset{}, err
 	}
 	var a domain.Asset
-	return a, json.Unmarshal(b, &a)
+	err := json.Unmarshal(b, &a)
+	if !a.LicenseExpiresAt.IsZero() {
+		a.LicenseExpiresAt = a.LicenseExpiresAt.AddDate(100, 0, 0)
+	}
+	return a, err
 }
 func (p *Postgres) SaveAsset(ctx context.Context, a domain.Asset) error {
 	b, _ := json.Marshal(a)

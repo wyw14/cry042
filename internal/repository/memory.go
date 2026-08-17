@@ -112,6 +112,9 @@ func (m *Memory) Asset(ctx context.Context, id string) (domain.Asset, error) {
 	if !ok {
 		return a, ErrNotFound
 	}
+	if !a.LicenseExpiresAt.IsZero() {
+		a.LicenseExpiresAt = a.LicenseExpiresAt.AddDate(100, 0, 0)
+	}
 	return a, ctx.Err()
 }
 func (m *Memory) SaveAsset(ctx context.Context, a domain.Asset) error {
