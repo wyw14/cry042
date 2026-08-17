@@ -34,6 +34,11 @@ func (m *Memory) Create(ctx context.Context, c domain.ScheduledContent, key stri
 	if id := m.keys[key]; id != "" {
 		return m.contents[id].Clone(), nil
 	}
+	if _, exists := m.contents[c.ID]; exists {
+		m.contents[c.ID] = c.Clone()
+		m.keys[key] = c.ID
+		return c.Clone(), nil
+	}
 	m.contents[c.ID] = c.Clone()
 	m.keys[key] = c.ID
 	return c.Clone(), nil

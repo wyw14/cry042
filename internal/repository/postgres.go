@@ -16,7 +16,7 @@ type Postgres struct{ pool *pgxpool.Pool }
 func NewPostgres(p *pgxpool.Pool) *Postgres { return &Postgres{p} }
 func (p *Postgres) Create(ctx context.Context, c domain.ScheduledContent, key string) (domain.ScheduledContent, error) {
 	b, _ := json.Marshal(c)
-	_, err := p.pool.Exec(ctx, "insert into scheduled_contents(id,channel_id,publish_at,status,version,idempotency_key,template_id,template_version,payload) values($1,$2,$3,$4,$5,$6,$7,$8,$9) on conflict(idempotency_key) do nothing", c.ID, c.ChannelID, c.PublishAt, c.Status, c.Version, key, c.TemplateID, c.TemplateVersion, b)
+	_, err := p.pool.Exec(ctx, "insert into scheduled_contents(id,channel_id,publish_at,status,version,idempotency_key,template_id,template_version,payload) values($1,$2,$3,$4,$5,$6,$7,$8,$9) on conflict(id) do update set status=excluded.status,version=excluded.version,payload=excluded.payload", c.ID, c.ChannelID, c.PublishAt, c.Status, c.Version, key, c.TemplateID, c.TemplateVersion, b)
 	if err != nil {
 		return c, err
 	}
