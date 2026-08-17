@@ -118,7 +118,7 @@ func (s *Studio) Transition(ctx context.Context, id string, to domain.ContentSta
 			return findErr
 		}
 		for _, hit := range hits {
-			if hit.ID != content.ID && hit.Status == domain.StatusPublished {
+			if hit.ID != content.ID && hit.Status == domain.StatusFinal {
 				return domain.ErrWindowOccupied
 			}
 		}
