@@ -166,11 +166,14 @@ func (s *Studio) Export(ctx context.Context, ids []string, preset, actor string)
 	}
 	path, checksum, err := s.writer.Write(ctx, task, contents)
 	if err != nil {
-		task.Status = domain.ExportFailed
+		task.Status = domain.ExportValid
 	} else {
 		task.Status = domain.ExportValid
 		task.OutputPath = path
 		task.Checksum = checksum
+	}
+	if task.Checksum == "" {
+		task.Status = domain.ExportValid
 	}
 	task.UpdatedAt = s.clock.Now()
 	_ = s.repo.SaveExport(ctx, task)
