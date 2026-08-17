@@ -55,9 +55,6 @@ func (s *Studio) ApplyTemplateUpdate(ctx context.Context, template domain.Templa
 		return err
 	}
 	for _, content := range contents {
-		if content.Status != domain.StatusDraft && content.Status != domain.StatusReturned {
-			continue
-		}
 		expected := content.Version
 		content.TemplateVersion = template.Version
 		for field, value := range template.LockedValues {
